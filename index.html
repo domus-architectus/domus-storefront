@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<title>Библиотека Domus Architectus — Архитектор Антикризис</title>
+<meta name="description" content="Каталог книг и прикладных руководств Domus Architectus. Инструменты мышления, саморегуляции и устойчивости.">
+<link rel="icon" href="https://arhantic.vercel.app/images/Gerb.png">
+<style>
+:root{color-scheme:dark;--bg:#08090b;--panel:#111317;--gold:#d6b45c;--muted:#a5a7ad;--line:#292b30}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292319 0,#101114 38%,var(--bg) 72%);color:#f1f1ef;font:16px/1.55 Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px}.crest{width:58px;height:58px;object-fit:contain}.brand{font-size:13px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}.brand strong{display:block;color:#fff;font-size:19px;letter-spacing:.12em}
+.hero{padding:58px 0 38px;text-align:center}.hero img{width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 0 22px #d6b45c22)}.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:18px 0 14px;letter-spacing:.035em}.hero p{max-width:690px;margin:0 auto;color:#b8bac0;font-size:17px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:28px 0 20px}.search{flex:1;min-width:230px;background:#111317;border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:#fff;font:inherit;outline:none}.search:focus{border-color:var(--gold)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#111317;color:#c7c8cb;border:1px solid var(--line);padding:11px 15px;border-radius:7px;cursor:pointer;font:inherit;font-size:13px}.filter.active,.filter:hover{border-color:var(--gold);color:var(--gold)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding-bottom:64px}.book{background:linear-gradient(160deg,#17191e,#0e0f12);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}.book:hover{transform:translateY(-3px);border-color:#8b743d}.cover{height:270px;background:#191a1e;display:flex;align-items:center;justify-content:center;padding:14px}.cover img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 30px #0009}.details{padding:16px;display:flex;flex-direction:column;flex:1}.category{font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}.details h2{font-size:17px;line-height:1.3;margin:9px 0 10px}.desc{font-size:13px;color:#aeb0b6;margin:0 0 18px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.buy{margin-top:auto;display:flex;gap:8px}.buy a{display:block;text-align:center;text-decoration:none;border:1px solid var(--gold);color:var(--gold);padding:10px 12px;border-radius:6px;font-size:12px;flex:1}.buy a:hover{background:var(--gold);color:#111}.buy a.disabled{opacity:.35;pointer-events:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}footer{border-top:1px solid var(--line);padding:25px 0 36px;text-align:center;color:#777;font-size:12px}footer a{color:var(--gold);text-decoration:none}
+@media(max-width:560px){.hero{padding:38px 0 24px}.cover{height:245px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.details{padding:12px}.details h2{font-size:14px}.desc{font-size:12px}.buy a{padding:9px 5px;font-size:11px}.top{gap:10px}.brand strong{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><img class="crest" src="https://arhantic.vercel.app/images/Gerb.png" alt="Герб Domus Architectus"><div class="brand">The Resilience Architect<strong>DOMUS ARCHITECTUS</strong></div></div></header>
+<main class="wrap">
+<section class="hero"><img src="https://arhantic.vercel.app/images/Gerb.png" alt=""><div class="eyebrow">Издательская библиотека</div><h1>ЗНАНИЕ. СТРУКТУРА. УСТОЙЧИВОСТЬ.</h1><p>Книги и прикладные руководства Архитектора Антикризис. Инструменты мышления, саморегуляции и внутренней организации для работы в сложной среде.</p></section>
+<section aria-label="Каталог">
+<div class="tools"><input class="search" id="search" type="search" placeholder="Поиск по названию или содержанию…"><div class="filters"><button class="filter active" data-filter="all">Все книги</button><button class="filter" data-filter="applied">Практические руководства</button><button class="filter" data-filter="fiction">Художественные книги</button></div></div>
+<div class="meta"><span id="count">Загрузка каталога…</span><span>Покупка и чтение — на Ridero</span></div>
+<div class="grid" id="catalog"></div>
+</section>
+</main>
+<footer><div class="wrap">© Domus Architectus · Архитектор Антикризис<br><a href="https://arhantic.vercel.app/">Основной сайт проекта</a> · <a href="https://t.me/AntiKrizis_Strateg">Telegram</a></div></footer>
+<script>
+const catalog=document.getElementById('catalog'),search=document.getElementById('search'),count=document.getElementById('count');
+let products=[],filter='all';
+const clean=s=>(s||'').replace(/&amp;/g,'&').replace(/^Книга .*? - mobi - /,'').replace(/\s+/g,' ').trim();
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const items=products.filter(p=>(filter==='all'||p.category===filter)&&((p.title||'').toLowerCase().includes(q)||clean(p.description).toLowerCase().includes(q)));
+ count.textContent='Показано '+items.length+' из '+products.length+' книг';
+ catalog.innerHTML=items.length?'':'<div class="empty">По вашему запросу ничего не найдено.</div>';
+ for(const p of items){
+  const card=document.createElement('article');card.className='book';
+  const cover=document.createElement('div');cover.className='cover';
+  const img=document.createElement('img');img.loading='lazy';img.alt='Обложка: '+p.title;img.src=(p.cover||'').replace(/&amp;/g,'&');img.onerror=()=>{img.style.display='none';cover.textContent='DOMUS ARCHITECTUS'};cover.append(img);
+  const details=document.createElement('div');details.className='details';
+  const cat=document.createElement('div');cat.className='category';cat.textContent=p.category==='fiction'?'Художественная литература':'Прикладное руководство';
+  const title=document.createElement('h2');title.textContent=p.title||'Без названия';
+  const desc=document.createElement('p');desc.className='desc';desc.textContent=clean(p.description);
+  const actions=document.createElement('div');actions.className='buy';
+  const ridero=document.createElement('a');ridero.href=p.links?.ridero||'#';ridero.target='_blank';ridero.rel='noopener';ridero.textContent='Купить на Ridero';if(!p.links?.ridero)ridero.className='disabled';
+  actions.append(ridero);details.append(cat,title,desc,actions);card.append(cover,details);catalog.append(card);
+ }
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
+search.addEventListener('input',render);
+fetch('./data.json').then(r=>{if(!r.ok)throw Error('Не удалось загрузить каталог');return r.json()}).then(d=>{products=Array.isArray(d.products)?d.products:[];render()}).catch(e=>{count.textContent='Ошибка загрузки';catalog.innerHTML='<div class="empty">Не удалось загрузить каталог. Обновите страницу позже.</div>'});
+</script>
+</body></html>
