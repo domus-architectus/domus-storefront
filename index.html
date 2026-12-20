@@ -27,7 +27,7 @@ header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
 <section class="hero"><img src="https://arhantic.vercel.app/images/Gerb.png" alt=""><div class="eyebrow">Издательская библиотека</div><h1>ЗНАНИЕ. СТРУКТУРА. УСТОЙЧИВОСТЬ.</h1><p>Книги и прикладные руководства Архитектора Антикризис. Инструменты мышления, саморегуляции и внутренней организации для работы в сложной среде.</p></section>
 <section aria-label="Каталог">
 <div class="tools"><input class="search" id="search" type="search" placeholder="Поиск по названию или содержанию…"><div class="filters"><button class="filter active" data-filter="all">Все книги</button><button class="filter" data-filter="applied">Практические руководства</button><button class="filter" data-filter="fiction">Художественные книги</button></div></div>
-<div class="meta"><span id="count">Загрузка каталога…</span><span>Покупка и чтение — на Ridero</span></div>
+<div class="meta"><span id="count">Загрузка каталога…</span><span>Покупка — на Ridero и Gumroad</span></div>
 <div class="grid" id="catalog"></div>
 </section>
 </main>
@@ -50,8 +50,9 @@ function render(){
   const title=document.createElement('h2');title.textContent=p.title||'Без названия';
   const desc=document.createElement('p');desc.className='desc';desc.textContent=clean(p.description);
   const actions=document.createElement('div');actions.className='buy';
-  const ridero=document.createElement('a');ridero.href=p.links?.ridero||'#';ridero.target='_blank';ridero.rel='noopener';ridero.textContent='Купить на Ridero';if(!p.links?.ridero)ridero.className='disabled';
-  actions.append(ridero);details.append(cat,title,desc,actions);card.append(cover,details);catalog.append(card);
+  if(p.links?.ridero){const ridero=document.createElement('a');ridero.href=p.links.ridero;ridero.target='_blank';ridero.rel='noopener';ridero.textContent='Ridero';actions.append(ridero);}
+  if(p.links?.gumroad){const gumroad=document.createElement('a');gumroad.href=p.links.gumroad.split('?')[0];gumroad.target='_blank';gumroad.rel='noopener';gumroad.textContent='Gumroad';actions.append(gumroad);}
+  details.append(cat,title,desc,actions);card.append(cover,details);catalog.append(card);
  }
 }
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
